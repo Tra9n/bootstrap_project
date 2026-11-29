@@ -1,0 +1,30 @@
+{% extends 'catalog/base.html' %}
+
+{% block title %}{% if object %}Редактировать продукт{% else %}Добавить продукт{% endif %}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1 class="mb-4">{% if object %}Редактировать продукт{% else %}Добавить продукт{% endif %}</h1>
+    <form method="post" enctype="multipart/form-data" class="card product-card">
+        <div class="card-body">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            {% for field in form %}
+                <div class="mb-3">
+                    <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% for error in field.errors %}
+                        <div class="text-danger small">{{ error }}</div>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-primary">Сохранить</button>
+            {% if object %}
+                <a href="{% url 'product_detail' object.pk %}" class="btn btn-outline-secondary">Отмена</a>
+            {% else %}
+                <a href="{% url 'home' %}" class="btn btn-outline-secondary">Отмена</a>
+            {% endif %}
+        </div>
+    </form>
+</div>
+{% endblock %}
