@@ -14,6 +14,9 @@
         </div>
         <div class="col-md-6">
             <h1 class="display-5">{{ product.name }}</h1>
+            {% if not product.is_published %}
+                <p><span class="badge text-bg-secondary">Черновик</span></p>
+            {% endif %}
             <p class="text-muted fs-5">Категория: {{ product.category.name }}</p>
             <h2 class="text-primary mb-4">$ {{ product.price }}</h2>
             
@@ -23,8 +26,18 @@
             <p class="text-muted small">Последнее обновление: {{ product.updated_at|date:"d.m.Y H:i" }}</p>
             
             <a href="{% url 'home' %}" class="btn btn-secondary mt-4">← Назад на главную</a>
-            <a href="{% url 'product_update' product.pk %}" class="btn btn-outline-primary mt-4">Редактировать</a>
-            <a href="{% url 'product_delete' product.pk %}" class="btn btn-outline-danger mt-4">Удалить</a>
+            {% if can_edit_product %}
+                <a href="{% url 'product_update' product.pk %}" class="btn btn-outline-primary mt-4">Редактировать</a>
+            {% endif %}
+            {% if can_delete_product %}
+                <a href="{% url 'product_delete' product.pk %}" class="btn btn-outline-danger mt-4">Удалить</a>
+            {% endif %}
+            {% if can_unpublish_product %}
+                <form method="post" action="{% url 'product_unpublish' product.pk %}" class="d-inline">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-outline-secondary mt-4">Снять с публикации</button>
+                </form>
+            {% endif %}
         </div>
     </div>
 </div>
