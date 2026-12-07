@@ -1,3 +1,4 @@
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.urls import reverse, reverse_lazy
 from django.views.generic import CreateView, DeleteView, DetailView, ListView, TemplateView, UpdateView
 
@@ -9,13 +10,13 @@ class HomeListView(ListView):
     template_name = 'catalog/home.html'
     context_object_name = 'products' 
 
-class ProductDetailView(DetailView):
+class ProductDetailView(LoginRequiredMixin, DetailView):
     model = Product
     template_name = 'catalog/product_detail.html'
     context_object_name = 'product'
 
 
-class ProductCreateView(CreateView):
+class ProductCreateView(LoginRequiredMixin, CreateView):
     model = Product
     form_class = ProductForm
 
@@ -23,7 +24,7 @@ class ProductCreateView(CreateView):
         return reverse('product_detail', args=[self.object.pk])
 
 
-class ProductUpdateView(UpdateView):
+class ProductUpdateView(LoginRequiredMixin, UpdateView):
     model = Product
     form_class = ProductForm
 
@@ -31,15 +32,15 @@ class ProductUpdateView(UpdateView):
         return reverse('product_detail', args=[self.object.pk])
 
 
-class ProductDeleteView(DeleteView):
+class ProductDeleteView(LoginRequiredMixin, DeleteView):
     model = Product
     success_url = reverse_lazy('home')
 
 class ContactsTemplateView(TemplateView):
     template_name = 'catalog/contacts.html'
 
-class CategoryTemplateView(TemplateView):
+class CategoryTemplateView(LoginRequiredMixin, TemplateView):
     template_name = 'catalog/category.html'
 
-class CatalogTemplateView(TemplateView):
+class CatalogTemplateView(LoginRequiredMixin, TemplateView):
     template_name = 'catalog/catalog.html'

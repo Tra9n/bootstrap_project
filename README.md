@@ -8,3 +8,8 @@
 3. `pip install -r requirements.txt`
 4. `python manage.py migrate`
 5. `python manage.py runserver`
+
+По умолчанию приветственное письмо выводится в терминал сервера. Для отправки
+на почту задайте в локальном `.env` параметры `EMAIL_BACKEND=django.core.mail.backends.smtp.EmailBackend`,
+`EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`,
+`EMAIL_USE_TLS` и `DEFAULT_FROM_EMAIL`.
