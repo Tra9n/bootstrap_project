@@ -1,0 +1,35 @@
+<aside class="sidebar d-flex flex-column p-3 text-white">
+    <a href="#" class="d-flex align-items-center mb-4 text-white text-decoration-none fs-5">
+        <span class="fs-4 me-2 border border-secondary rounded p-1">⊞</span> Меню
+    </a>
+    <ul class="nav nav-pills flex-column mb-auto">
+        <li class="nav-item">
+            <a href="{% url 'home' %}" class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}">Главная</a>
+        </li>
+        <li class="nav-item">
+            <a href="{% url 'category' %}" class="nav-link {% if request.resolver_match.url_name == 'category' %}active{% endif %}">Категории</a>
+        </li>
+        <li class="nav-item">
+            <a href="{% url 'catalog' %}" class="nav-link {% if request.resolver_match.url_name == 'catalog' %}active{% endif %}">Заказы</a>
+        </li>
+        <li class="nav-item">
+            <a href="{% url 'contacts' %}" class="nav-link {% if request.resolver_match.url_name == 'contacts' %}active{% endif %}">Контакты</a>
+        </li>
+    </ul>
+    <div class="sidebar-footer">
+        <ul class="nav nav-pills flex-column">
+            {% if user.is_authenticated %}
+                <li class="text-white text-break mb-2">{{ user.email }}</li>
+                <li>
+                    <form method="post" action="{% url 'users:logout' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="nav-link px-0">Выйти</button>
+                    </form>
+                </li>
+            {% else %}
+                <li><a href="{% url 'users:login' %}" class="nav-link px-0">Войти</a></li>
+                <li><a href="{% url 'users:register' %}" class="nav-link px-0">Регистрация</a></li>
+            {% endif %}
+        </ul>
+    </div>
+</aside>
