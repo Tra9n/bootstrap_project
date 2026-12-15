@@ -7,7 +7,7 @@
             <a href="{% url 'home' %}" class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}">Главная</a>
         </li>
         <li class="nav-item">
-            <a href="{% url 'category' %}" class="nav-link {% if request.resolver_match.url_name == 'category' %}active{% endif %}">Категории</a>
+            <a href="{% url 'category' %}" class="nav-link {% if request.resolver_match.url_name == 'category' or request.resolver_match.url_name == 'category_products' %}active{% endif %}">Категории</a>
         </li>
         <li class="nav-item">
             <a href="{% url 'catalog' %}" class="nav-link {% if request.resolver_match.url_name == 'catalog' %}active{% endif %}">Заказы</a>
