@@ -1,18 +1,23 @@
 {% extends 'catalog/base.html' %}
+{% load cache i18n %}
 
 {% block title %}{{ product.name }} - Магазин{% endblock %}
 
 {% block content %}
+{% get_current_language as language_code %}
 <div class="container mt-4">
     <div class="row">
         <div class="col-md-6">
+            {% cache catalog_cache_timeout product_photo catalog_cache_version product.pk language_code %}
             {% if product.image %}
                 <img src="{{ product.image.url }}" class="img-fluid rounded shadow" alt="{{ product.name }}">
             {% else %}
                 <div class="bg-secondary text-white d-flex align-items-center justify-content-center rounded" style="height: 400px;">Нет фото</div>
             {% endif %}
+            {% endcache %}
         </div>
         <div class="col-md-6">
+            {% cache catalog_cache_timeout product_details catalog_cache_version product.pk language_code %}
             <h1 class="display-5">{{ product.name }}</h1>
             {% if not product.is_published %}
                 <p><span class="badge text-bg-secondary">Черновик</span></p>
@@ -24,6 +29,7 @@
             <hr>
             <p class="text-muted small">Дата создания: {{ product.created_at|date:"d.m.Y H:i" }}</p>
             <p class="text-muted small">Последнее обновление: {{ product.updated_at|date:"d.m.Y H:i" }}</p>
+            {% endcache %}
             
             <a href="{% url 'home' %}" class="btn btn-secondary mt-4">← Назад на главную</a>
             {% if can_edit_product %}

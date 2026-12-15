@@ -1,0 +1,12 @@
+{% extends 'catalog/base.html' %}
+
+{% block title %}{{ category.name }} - Магазин{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <a href="{% url 'category' %}">← Все категории</a>
+    <h1 class="mt-3">{{ category.name }}</h1>
+    {% if category.description %}<p class="text-muted">{{ category.description }}</p>{% endif %}
+</div>
+{% include 'catalog/product_cards.html' %}
+{% endblock %}
